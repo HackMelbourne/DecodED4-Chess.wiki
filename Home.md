@@ -8,7 +8,6 @@
 
 - [DecodED 4](#decoded-4)
   - [Table of Contents](#table-of-contents)
-  - [](#)
   - [About this repository](#about-this-repository)
   - [Part 0 - Object Oriented Programming](#part-0---object-oriented-programming)
   - [Part 1 - Drawing the Initial Board](#part-1---drawing-the-initial-board)
