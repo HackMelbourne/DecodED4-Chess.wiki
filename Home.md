@@ -16,6 +16,7 @@
   - [Part 3 - Chess Rules](#part-3---chess-rules)
 
 </details>
+
 ---
 
 ## About this repository
@@ -30,16 +31,16 @@
 
 ## Part 0 - Object Oriented Programming
 > Documentation by Aye
-* [📔Participant Workbook]()
+* [📔Participant Workbook](https://github.com/HackMelbourne/DecodED4-Chess/wiki/Part-0:-Object-Oriented-Programming)
 
 ## Part 1 - Drawing the Initial Board
 > Documentation by Xin Yu
-* [📔Participant Workbook]()
+* [📔Participant Workbook](https://github.com/HackMelbourne/DecodED4-Chess/wiki/Part-1:-Drawing-the-Initial-Board)
 
 ## Part 2 - Handling User Input / Board Updates
 > Documentation by Daniel
-* [📔Participant Workbook]()
+* [📔Participant Workbook](https://github.com/HackMelbourne/DecodED4-Chess/wiki/Part-2:-Handling-User-Input---Board-Updates)
 
 ## Part 3 - Chess Rules
 > Documentation by Xin Yu
-* [📔Participant Workbook]()
+* [📔Participant Workbook](https://github.com/HackMelbourne/DecodED4-Chess/wiki/Part-3:-Chess-Rules)
