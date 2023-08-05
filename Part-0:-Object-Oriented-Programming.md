@@ -21,5 +21,14 @@
 
 **Methods:** Methods are functions defined inside a class that define the behavior of objects. They can perform actions or manipulate data within the class. The `meow` method in our `Cat` class is an example of a method.
 
-Constructor🔧 (`__init__`): The `__init__` method is a special method in Python classes that gets called when you create a new object. It initializes the attributes of the object. It's also called the constructor.
+**Constructor**🔧 (`__init__`)**:** The `__init__` method is a special method in Python classes that gets called when you create a new object. It initializes the attributes of the object. It's also called the constructor.
 
+##Four Pillars of OOP##
+
+**Inheritance:** Inheritance allows a class to acquire properties of another class such as the attributes and methods. 
+
+**Encapsulation:** Encapsulation is the concept of bundling data (attributes) and methods that operate on that data within a single unit (the class). It hides the internal details of how things work and provides a clean interface for the outside world to interact with the object.
+
+**Abstraction:** Abstraction is the process of simplifying complex reality by modeling classes and objects that represent real-world entities or concepts.
+
+**Polymorphism:** Polymorphism is the ability of objects of different classes to be treated as objects of a common superclass.
