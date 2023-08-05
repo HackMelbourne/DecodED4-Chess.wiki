@@ -23,7 +23,7 @@
 
 **Constructor**🔧 (`__init__`)**:** The `__init__` method is a special method in Python classes that gets called when you create a new object. It initializes the attributes of the object. It's also called the constructor.
 
-##Four Pillars of OOP
+## Four Pillars of OOP
 
 **Inheritance:** Inheritance allows a class to acquire properties of another class such as the attributes and methods. 
 
