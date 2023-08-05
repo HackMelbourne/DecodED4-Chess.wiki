@@ -14,7 +14,7 @@
 **Object:** An object is an instance of a class. It represents a real-world entity or concept. It can have its own unique data and behavior.
 
 `my_cat = Cat("Kaya", 3)
-`
+my_other_cat = Cat("Moose", 90)`
 
 
 
