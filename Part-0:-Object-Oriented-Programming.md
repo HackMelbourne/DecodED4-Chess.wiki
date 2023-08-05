@@ -19,7 +19,7 @@
 ***
 **Attributes:** Attributes are variables that store data associated with an object. In the `Cat` class, `name` and `age` are attributes.
 
-**Methods:** Methods are functions defined inside a class that define the behavior of objects. They can perform actions or manipulate data within the class. The `bark` method in our `Dog` class is an example of a method.
+**Methods:** Methods are functions defined inside a class that define the behavior of objects. They can perform actions or manipulate data within the class. The `meow` method in our `Cat` class is an example of a method.
 
 Constructor🔧 (`__init__`): The `__init__` method is a special method in Python classes that gets called when you create a new object. It initializes the attributes of the object. It's also called the constructor.
 
