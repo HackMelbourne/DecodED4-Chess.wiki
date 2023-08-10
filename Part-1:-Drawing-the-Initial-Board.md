@@ -20,12 +20,15 @@
 > 📝 NOTE: You don't have to do this if you've already downloaded the `.zip` file; this is just an alternative way to download the assets that is slightly more advanced.
 > 📝 NOTE: Make sure you have [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 1. Go to [https://github.com/HackMelbourne/DecodED4-Chess](https://github.com/HackMelbourne/DecodED4-Chess)
-2. Copy the HTTPS
+2. Copy the HTTPS URL
 3. Clone the repository
-  * If you're using VS Code, you can do this by... TODO
-  * Otherwise, `cd` into the location that you would like to clone the repository and clone it using
+  * If you're using VS Code, you can do this by opening a new window, clicking on `Clone Git Repository...`, entering the HTTPS link and choosing the location of your project
+  * Otherwise, `cd` into the location of your project and clone it entering the following into the terminal (replace `<HTTPS_URL_FROM STEP 2>` with the actual url):
+    ```
+    git clone <HTTPS_URL_FROM STEP 2>
+    ```
 
-### ✅ Task: 
+### ✅ Task: Installing `Tkinter`
 * [Tkinter](https://docs.python.org/3/library/tkinter.html) is a Python library used for creating graphical user interfaces (GUIs). It provides tools and widgets (like buttons, labels, text fields) that allow you to build windows and interactive elements for your programs.
 * To install it, type this into your terminal:
   ```
@@ -33,11 +36,55 @@
   ```
 
 ## Declaring the Pieces
+1. Create a `pieces.py` file
+2. The `Piece` class
+  ```py
+  class Piece:
+    def __init__(self, color):
+        self.color = color
+        self.abbreviation = ""
 
+    def __str__(self):
+        return self.abbreviation
+
+    def possible_moves(self):
+        """TODO: Find all possible moves for a piece"""
+        pass
+
+    def place(self, board):
+        """TODO: Place piece within a board"""
+        pass
+  ```
+3. The `Pawn` class
+  ```py
+  class Pawn(Piece):
+    def __init__(self, color):
+        Piece.__init__(self, color)
+        self.abbreviation = "P"
+  ```
+4. Exercise: Create all the other pieces
+  * Now it's your turn, try creating a class for all of the other pieces. Here's a list of pieces to help you out:
+    * Pawn (P)
+    * Knight (N)
+    * Rook (R)
+    * Bishop (B)
+    * Queen (Q)
+    * King (K)
 
 ## Board
 
-## Empty Tkinter Window
+## Tkinter basics
+* Empty Window
+  ```py
+  import Tkinter
+  top = Tkinter.Tk()
+  # Code to add widgets will go here...
+  top.mainloop()
+  ```
+* Widgets
+
+
+
 
 ## Populate Tkinter Window with Chess Board
 > 
