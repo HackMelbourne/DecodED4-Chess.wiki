@@ -76,13 +76,35 @@
 ## Tkinter basics
 * Empty Window
   ```py
-  import Tkinter
-  top = Tkinter.Tk()
-  # Code to add widgets will go here...
-  top.mainloop()
-  ```
-* Widgets
+  import tkinter as tk
 
+  window = tk.Tk()
+  # Code to add widgets will go here...
+  window.mainloop()
+  ```
+  ![image](https://github.com/HackMelbourne/DecodED4-Chess/assets/66938425/64c0eed9-9927-4574-894f-991a3dfa78b2)
+
+* Widgets
+  ```
+  import tkinter as tk
+
+  window = tk.Tk()
+
+  # Customising the window's title and size
+  window.title("Hello world")
+  window.geometry("300x300")
+  
+  # Adding a Text Widget
+  hello = tk.Label(text="Hello world!")
+  hello.pack()
+
+  # Adding a Button Widget
+  button = tk.Button(text="Click me!")
+  button.pack()
+
+  tk.mainloop()
+  ```
+  ![image](https://github.com/HackMelbourne/DecodED4-Chess/assets/66938425/8fed9864-c46f-4194-b96f-f630b87329d8)
 
 
 
