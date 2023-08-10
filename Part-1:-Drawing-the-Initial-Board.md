@@ -36,6 +36,8 @@
   ```
 
 ## Declaring the Pieces
+![image](https://github.com/HackMelbourne/DecodED4-Chess/assets/66938425/2a0389a2-c746-4f1d-bcf4-0b6a41f9261e)
+
 1. Create a `pieces.py` file
 2. The `Piece` class
   ```py
