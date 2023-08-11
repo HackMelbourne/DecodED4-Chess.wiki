@@ -25,7 +25,7 @@
       should complete, with **🧩 Hints** that help guide them in completing the Task, and **💡 Extensions** that are
       optional tasks that can be done if the participant has completed the Task ahead of schedule
   * Workshop Recordings
-  * Code for the Discord Bot being created
+  * Code for the Chess game being created
 
 
 ## Part 0 - Object Oriented Programming
