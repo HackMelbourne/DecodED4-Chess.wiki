@@ -1,4 +1,6 @@
-Welcome to Part 2! By now, you should have an application that shows a starting chess board. If you try to interact with it, you'll realise that your inputs aren't doing anything at all, we will need to work on that. By the end of this part, your user inputs would do things, you will be able to use mouse clicks to move your chess pieces.
+Welcome to Part 2! 
+
+By now, you should have an application that shows a starting chess board. If you try to interact with it, you'll realise that your inputs aren't doing anything at all, we will need to work on that. By the end of this part, your user inputs would do things, you will be able to use mouse clicks to move your chess pieces.
 
 ## Defining some errors
 
@@ -245,7 +247,7 @@ The chess pieces are being duplicated!
 
 ## Cleaning up the display
 
-Rather, a more accurate description is that the chess piece in its old location is not being removed. To remove the chess pieces that are already moved from its original position, we can actually just call a convenient function that we have defined in Part 1, `draw_pieces`. If you remember, this function draws all the pieces on the board based on its the `Board`'s state. On top of being used to draw the initial board, it can actually be used to update the board after every single move. This ensures that the board displayed to the player is consistent with the board that the game has.
+A more accurate description to what you're seeing is that the chess piece in its old location is not being removed. To remove the chess pieces that are already moved from its original position, we can actually just call a convenient function that we have defined in Part 1, `draw_pieces`. If you remember, this function draws all the pieces on the board based on its the `Board`'s state. On top of being used to draw the initial board, it can actually be used to update the board after every single move. This ensures that the board displayed to the player is consistent with the board that the game has.
 
 So, we just have to call `draw_pieces` every time a piece is moved:
 
@@ -266,4 +268,7 @@ gui.py
     # ...
 ```
 
+Try running the game again now! You should be able to play the chess game normally, as if you're playing on a physical chess board -- meaning you can move your piece anywhere you want on the board.
+
+In the next part, we will get the game to enforce some chess rules, making sure only legal moves are permitted.
 
