@@ -1,4 +1,4 @@
-# Part 0: Intro to Object Oriented Programming (Definitions
+# Part 0: Intro to Object Oriented Programming (Definitions)
 
 
 **Class:** A class is a blueprint or a template for creating objects. It defines a set of attributes (data) and methods (functions) that the objects will have.
@@ -22,7 +22,7 @@
 
 **Constructor**🔧 (`__init__`)**:** The `__init__` method is a special method in Python classes that gets called when you create a new object. It initializes the attributes of the object. It's also called the constructor.
 
-# Four Pillars of OOP
+## Four Pillars of OOP
 
 **Inheritance:**👪 Inheritance allows a class to acquire properties of another class such as the attributes and methods. 
 
@@ -32,8 +32,8 @@
 
 **Polymorphism:**⚙️ Polymorphism is the ability of objects of different classes to be treated as objects of a common superclass.
 
-# Examples
-## Inheritance
+## Examples
+### Inheritance
 
     class Animal:
         def __init__(self, name):
@@ -52,8 +52,6 @@
             return "Awooo!"
 
 Visually, that would look something like this.
-
-***
 ![inheritance_chart_small](https://github.com/HackMelbourne/DecodED4-Chess/assets/129644653/a7c93f24-0a16-4cb5-af28-a4b7cfb31e0e)
 ***
 
