@@ -46,3 +46,8 @@
     my_dog = Dog("Buddy")
     print(my_dog.name)       # prints "Buddy"
     print(my_dog.speak())    # prints "Woof!"
+
+    class Wolf(Dog):
+        def howl(self):
+            return "Awooo!"
+
