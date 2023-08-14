@@ -22,7 +22,7 @@
 
 **Constructor**🔧 (`__init__`)**:** The `__init__` method is a special method in Python classes that gets called when you create a new object. It initializes the attributes of the object. It's also called the constructor.
 
-## Four Pillars of OOP
+# Four Pillars of OOP
 
 **Inheritance:**👪 Inheritance allows a class to acquire properties of another class such as the attributes and methods. 
 
@@ -31,3 +31,18 @@
 **Abstraction:**🖼️ Abstraction is the process of simplifying complex reality by modeling classes and objects that represent real-world entities or concepts.
 
 **Polymorphism:**⚙️ Polymorphism is the ability of objects of different classes to be treated as objects of a common superclass.
+
+# Examples
+## Inheritance
+
+    class Animal:
+        def __init__(self, name):
+            self.name = name
+
+    class Dog(Animal):
+        def speak(self):
+            return "Woof!"
+
+    my_dog = Dog("Buddy")
+    print(my_dog.name)       # prints "Buddy"
+    print(my_dog.speak())    # prints "Woof!"
