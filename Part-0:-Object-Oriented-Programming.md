@@ -55,6 +55,29 @@ Visually, that would look something like this.
 
 ![inheritance_chart_small](https://github.com/HackMelbourne/DecodED4-Chess/assets/129644653/a7c93f24-0a16-4cb5-af28-a4b7cfb31e0e)
 ***
-## Encapsulation
+## Polymorphism
+Polymorphism enables the same function to behave differently based on the specific instance being operated upon.
 
+    class Shape:
+        def area(self):
+            pass
+
+    class Circle(Shape):
+        def __init__(self, radius):
+            self.radius = radius
+
+        def area(self):
+            return 3.14 * self.radius * self.radius
+
+    class Rectangle(Shape):
+        def __init__(self, width, height):
+            self.width = width
+            self.height = height
+
+        def area(self):
+            return self.width * self.height
+
+    shapes = [Circle(5), Rectangle(4, 6)]
+    for shape in shapes:
+        print(f"Area: {shape.area()}")
 
