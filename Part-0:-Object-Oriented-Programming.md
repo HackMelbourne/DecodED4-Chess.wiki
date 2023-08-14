@@ -50,5 +50,7 @@
     class Wolf(Dog):
         def howl(self):
             return "Awooo!"
-![inheritance_chart](https://github.com/HackMelbourne/DecodED4-Chess/assets/129644653/dba5ab32-be63-4cff-80b7-402a0c00b92d)
+![inheritance_chart_small](https://github.com/HackMelbourne/DecodED4-Chess/assets/129644653/a7c93f24-0a16-4cb5-af28-a4b7cfb31e0e)
+
+
 
