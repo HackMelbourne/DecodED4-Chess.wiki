@@ -24,10 +24,10 @@
 ***
 ## Four Pillars of OOP
 
-**Inheritance:👪 ** Inheritance allows a class to acquire properties of another class such as the attributes and methods. 
+**Inheritance:**👪 Inheritance allows a class to acquire properties of another class such as the attributes and methods. 
 
-**Encapsulation:💊 ** Encapsulation is the concept of bundling data (attributes) and methods that operate on that data within a single unit (the class). It hides the internal details of how things work and provides a clean interface for the outside world to interact with the object.
+**Encapsulation:**💊 Encapsulation is the concept of bundling data (attributes) and methods that operate on that data within a single unit (the class). It hides the internal details of how things work and provides a clean interface for the outside world to interact with the object.
 
-**Abstraction:🖼️ ** Abstraction is the process of simplifying complex reality by modeling classes and objects that represent real-world entities or concepts.
+**Abstraction:**🖼️ Abstraction is the process of simplifying complex reality by modeling classes and objects that represent real-world entities or concepts.
 
-**Polymorphism:⚙️** Polymorphism is the ability of objects of different classes to be treated as objects of a common superclass.
+**Polymorphism:**⚙️ Polymorphism is the ability of objects of different classes to be treated as objects of a common superclass.
