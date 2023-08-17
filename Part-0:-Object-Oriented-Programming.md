@@ -53,7 +53,8 @@
 
 Visually, that would look something like this.
 
-![inheritance_chart_small](https://github.com/HackMelbourne/DecodED4-Chess/assets/129644653/a7c93f24-0a16-4cb5-af28-a4b7cfb31e0e)
+![Screenshot 2023-08-14 123917](https://github.com/HackMelbourne/DecodED4-Chess/assets/129644653/6b9d46e2-e764-42d4-976f-25d6ce392588)
+
 ***
 ## Polymorphism
 Polymorphism enables the same function to behave differently based on the specific instance being operated upon.
