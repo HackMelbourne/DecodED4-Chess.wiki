@@ -56,7 +56,7 @@ Visually, that would look something like this.
 ![Screenshot 2023-08-14 123917](https://github.com/HackMelbourne/DecodED4-Chess/assets/129644653/6b9d46e2-e764-42d4-976f-25d6ce392588)
 
 ***
-## Polymorphism
+### Polymorphism
 Polymorphism enables the same function to behave differently based on the specific instance being operated upon.
 
     class Shape:
