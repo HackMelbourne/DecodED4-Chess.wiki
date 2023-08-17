@@ -4,6 +4,7 @@
 ## 0. Downloading the Assets and Installing the Modules
 ### ✅ Task: Downloading the Assets
 * Before we begin, we need to download some assets that we will be using for the project. The main assets that we will be downloading are the `.png` images of the chess pieces to be shown on the GUI
+  * ![Uploading image.png…]()
 * There are 2 ways that we can download the assets:
   1. Downloading the `.zip` file
   2. Using git
@@ -84,7 +85,7 @@
   # Code to add widgets will go here...
   window.mainloop()
   ```
-  ![image](https://github.com/HackMelbourne/DecodED4-Chess/assets/66938425/64c0eed9-9927-4574-894f-991a3dfa78b2)
+  ![image](https://github.com/HackMelbourne/DecodED4-Chess/assets/66938425/d2177e60-0e25-48aa-ae41-6da2f9dc6ab8)
 
 * Widgets
   ```
@@ -106,8 +107,7 @@
 
   tk.mainloop()
   ```
-  ![image](https://github.com/HackMelbourne/DecodED4-Chess/assets/66938425/8fed9864-c46f-4194-b96f-f630b87329d8)
-
+  ![image](https://github.com/HackMelbourne/DecodED4-Chess/assets/66938425/4d5756f5-6327-4447-bd80-247c658e899c)
 
 
 ## Populate Tkinter Window with Chess Board
