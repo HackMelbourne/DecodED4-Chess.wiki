@@ -197,4 +197,8 @@ class Board:
         self._finish_move(moved_piece, dest_piece, p1, p2)
 ```
 
+You can now try running the game and you'll see that you cannot make illegal moves in the game anymore.
+
+## Check
+
 
