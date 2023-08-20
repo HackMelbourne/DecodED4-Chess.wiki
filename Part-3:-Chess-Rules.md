@@ -260,4 +260,7 @@ class Board:
         return tmp.is_in_check(self.get_piece_at(p1).color)
 ```
 
+Aaand...There you go! That's most of a chess game being implemented. There's obviously many many more rules that we have not implemented yet, but these rules are the very very basics for a chess game and this workshop has also (hopefully) armed you with the skills needed to implement those other features.
+
+Thank you for staying till the end of the workshop!
 
