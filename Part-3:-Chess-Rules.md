@@ -146,6 +146,29 @@ class Pawn(Piece):
         return legal_moves
 ```
 
+### Implement Dependencies
+
+You'll realise that there is one function that we haven't implemented yet: `board.occupied`. This function, as you might guess, returns a list of all board coordinates that is occupied by the given player's colour. We can implement that function in `board.py` like so:
+
+```py
+# board.py
+
+class Board:
+    def occupied(self, color: str) -> list[BoardCoordinates]:
+        """
+            Return a list of coordinates occupied by `color`
+        """
+        result = []
+        if color not in ("black", "white"):
+            raise InvalidColor
+
+        for coord in self.state:
+            if self.state[coord].color == color:
+                result.append(coord)
+
+        return list(map(letter_to_board_coords, result))  # remember to import `letter_to_board_coords` from `utils`
+```
+
 Finally, we're done with implementing all these rules for each chess piece. We can now move on to _enforcing_ these rules in our game.
 
 ## Enforcing Chess Rules
