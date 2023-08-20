@@ -150,4 +150,28 @@ Finally, we're done with implementing all these rules for each chess piece. We c
 
 ## Enforcing Chess Rules
 
+To start with, we can easily enforce these rules by checking if a player's destination is among a piece's `possible_moves`:
+
+```py
+class Board:
+    # ...
+    def move(self, p1: BoardCoordinates, p2: BoardCoordinates):
+        """Makes a move from position p1 to p2"""
+        moved_piece = self.get_piece_at(p1)
+        dest_piece = self.get_piece_at(p2)
+
+        if self.player_turn != moved_piece.color:
+            raise NotYourTurn("Not " + moved_piece.color + "'s turn")
+
+        # Verify a player's move
+        enemy = self.get_opponent(moved_piece.color)
+        possible_moves = moved_piece.possible_moves(p1)
+
+        if p2 not in possible_moves:
+            raise InvalidMove
+
+        self._do_move(p1, p2)
+        self._finish_move(moved_piece, dest_piece, p1, p2)
+```
+
 
