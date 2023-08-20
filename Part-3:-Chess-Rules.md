@@ -201,4 +201,63 @@ You can now try running the game and you'll see that you cannot make illegal mov
 
 ## Check
 
+When making a move, you will need to test whether that move will result in you being in a check position. If it will, you cannot make said move and must make a move that will get you out of your check position. While we're at it, we can also easily implement checkmate and draw. To do this, you can add to the `move` function that we edited earlier:
+```py
+class Board:
+    # ...
+    def move(self):
+        # ...
+        
+        # If enemy has any moves look for check
+        if self._all_possible_moves(enemy) and self.is_in_check_after_move(p1, p2):
+            raise Check
+        if not possible_moves and self.is_in_check(moved_piece.color):
+            raise CheckMate
+        elif not possible_moves:
+            raise Draw
+```
+
+As you can see, there are a couple of functions that are not implemented: `_all_possible_moves()`, `is_in_check()` and `is_in_check_after_move()`
+- `_all_possible_moves` gets all the possible moves for a piece of a given colour:
+```py
+class Board:
+    # ...
+    def _all_possible_moves(self, color: str):
+        """Returns a list of `color`'s possible moves. Does not check for check."""
+        if color not in ("black", "white"):
+            raise InvalidColor
+
+        result = []
+        for coord in list(self.state.keys()):
+            if (self.state[coord] is not None) and self.state[coord].color == color:
+                moves = self.state[coord].possible_moves(letter_to_board_coords(coord))
+                if moves:
+                    result += moves
+        return result
+```
+- `is_in_check()`, as its name suggests, checks whether the player of the given colour is in a "check" position. To do this, we will also need the player's king position, and check if that position is within one of their opponents possible legal moves:
+```py
+class Board:
+    # ...
+    def is_in_check(self, color: str) -> bool:
+        self._verify_color(color)
+        king_location = self._get_king_position(color)
+        opponent = self.get_opponent(color)
+        return king_location in self._all_possible_moves(opponent)
+
+    def _get_king_position(self, color: str) -> str:
+        for pos in list(self.state.keys()):
+            if self.is_king(self.state[pos]) and self.state[pos].color == color:
+                return pos
+```
+- For `is_in_check_after_move`, we just need to make 1 move, and check if that move makes `is_in_check` true:
+```py
+class Board:
+    # ...
+    def is_in_check_after_move(self, p1: BoardCoordinates, p2: BoardCoordinates) -> bool:
+        tmp = deepcopy(self)
+        tmp._do_move(p1, p2)
+        return tmp.is_in_check(self.get_piece_at(p1).color)
+```
+
 
