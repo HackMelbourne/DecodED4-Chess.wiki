@@ -76,7 +76,134 @@
 
 ## Board
 
-## Tkinter basics
+We also need to place the `Piece` objects onto the board, so we will create a `Board` class to store each piece. We will define this class within a new file called `board.py`.
+
+```py
+# board.py
+
+class Board:
+  # ...
+```
+
+We need some way to store where a specific `Piece` is on the board, i.e. its location. We can treat the chess board as an 2 dimensional grid, with an x and y axis. So, the location of a piece can be represented by a pair of x, y coordinates. Since we might want to perform different operations to a piece's coordinates in the future (and in fact we will), I will define a new class, `BoardCoordinates` to store these 2 variables. Also, having a class that stores a pair of x, y coordinates also makes it easier to keep track of them, since we can treat the coordinates as 1 variable, instead of 2 separate variables. We can store this class in a separate file called `utils.py`, which stores the miscellaneous stuffs that are used in multiple places.
+
+```py
+# utils.py
+
+class BoardCoordinates:
+  def __init__(self, x, y):
+    self.x = int(x)
+    self.y = int(y)
+```
+
+Now that we have a mechanism to represent the location on a board, we still need to define a data structure to store where each piece is. We can use a dictionary to achieve this, with the key as a location and the value as the piece on that location. Since no two piece can be on the same location on a chess board, a dictionary would be perfect for this situation. However, a dictionary cannot use a `class` as they key, so we will need a way to convert the key to a string. Fortunately, since we have conveniently used a class to represent the coordinates, we can just add a function to the class that returns a string representation of coordinates. 
+
+Since we are converting our coordinates to string anyways, let's convert the coordinates to the [chess algebraic notation](https://www.chess.com/terms/chess-notation).
+
+```py
+# utils.py
+
+Y_AXIS_LABEL = ('A', 'B', 'C', 'D', 'E', 'F', 'G', 'H')
+X_AXIS_LABEL = tuple(range(1, 9))
+
+class BoardCoordinates:
+    # ...
+
+    # Convenient function that automatically converts the object to its string format when needed
+    def __str__(self):
+        return self.letter_notation().upper()
+
+    def letter_notation(self) -> str | None:
+        if not self.is_in_bounds():
+            return
+        return Y_AXIS_LABEL[int(self.col)] + str(X_AXIS_LABEL[int(self.row)])
+```
+
+Let's now create the board class. To generate the initial board, we need a way to store what the initial board is like so that our program can easily understand and place the pieces at the appropriate place. Fortunately, the chess community has come up with a very convenient notation, called the [FEN Notation](https://www.chess.com/terms/fen-chess). Basically, it uses characters to represent the entire chess board, and different characters represent different pieces, telling us where each piece is supposed to be placed at (as well as some additional data).
+
+```py
+# board.py
+import re
+
+from .utils import BoardCoordinates
+
+# FEN notation for the initial board state
+INIT_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+
+class Board:
+    def __init__(self):
+        self.positions = [None]
+        self.state = {}    # internal state of the board: dict[str, Piece]
+        self.player_turn = "white"
+        self.load(INIT_FEN)
+
+    def load(self, config):
+        """Import state from FEN notation"""
+        fen = config.split(" ")
+        fen[0] = re.compile(r"\d").sub(expand_blanks, fen[0])
+        self.positions = [None]
+        for x, row in enumerate(self._get_rows(fen[0])):
+            for y, letter in enumerate(row):
+                if self._is_cell_empty(letter):
+                    continue
+                coords = BoardCoordinates(7 - x, y)
+                letter_coords = coords.letter_notation()
+                self.state[letter_coords] = generate_piece(letter)
+                self.state[letter_coords].place(self)
+
+        if fen[1] == "w":
+            self.player_turn = "white"
+        else:
+            self.player_turn = "black"
+```
+
+Oops! there are some red squiggly lines in our code, meaning that we have not implemented some functions. Let's tackle some of the simpler ones first: `_get_rows` and `_is_cell_empty`. These 2 functions are helper functions to help us interpret the FEN notation:
+
+```py
+# board.py
+
+class Board:
+    # ...
+    def _get_rows(self, fen: str):
+        return fen.split("/")
+
+    def _is_cell_empty(self, val: str) -> bool:
+        return val == " "
+```
+
+You'll also notice that we currently do not have a `generate_piece` function, so let's create that now. The generate piece method takes in the abbreviated form of a piece (as defined in the FEN notation, as well as in our piece classes), and returns a new instance of that piece, as an object. In FEN notation, an uppercase letter denotes that the piece is "white", otherwise the piece is "black".
+
+```py
+# pieces.py
+
+def generate_piece(letter):
+    if letter in (None, " ") or len(letter) > 1:
+        return
+
+    if letter.isupper():
+        color = "white"
+    else:
+        color = "black"
+
+    piece = letter.upper()
+    if piece == "P":
+        return Pawn(color)
+    if piece == "R":
+        return Rook(color)
+    if piece == "N":
+        return Knight(color)
+    if piece == "B":
+        return Bishop(color)
+    if piece == "Q":
+        return Queen(color)
+    if piece == "K":
+        return King(color)
+```
+
+Remember to import this function into `board.py` to use it.
+
+
+### Tkinter basics
 * Empty Window
   ```py
   import tkinter as tk
@@ -109,6 +236,24 @@
   ```
   ![image](https://github.com/HackMelbourne/DecodED4-Chess/assets/66938425/4d5756f5-6327-4447-bd80-247c658e899c)
 
+Note: This workshop will not go into the details for each individual functions for the graphical user interface (GUI), Tkinter. We will briefly describe what the functions we are using do, but if you want to learn more about it you should check out their [Official documentation](https://docs.python.org/3/library/tkinter.html).
 
-## Populate Tkinter Window with Chess Board
-> 
+### Populate Tkinter Window with Chess Board
+
+We will define our GUI code in a file called `gui.py` within `chesslib`, and let's start with importing the libraries that we will need for our GUI:
+
+```py
+# gui.py
+
+import tkinter as tk
+from PIL import ImageTk, Image
+```
+
+
+
+
+
+
+### Setting Up Chess Pieces
+
+
