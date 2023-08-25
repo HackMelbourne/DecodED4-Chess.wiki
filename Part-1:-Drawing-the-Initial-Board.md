@@ -157,10 +157,13 @@ class Board:
             self.player_turn = "black"
 ```
 
-Oops! there are some red squiggly lines in our code, meaning that we have not implemented some functions. Let's tackle some of the simpler ones first: `_get_rows` and `_is_cell_empty`. These 2 functions are helper functions to help us interpret the FEN notation:
+Oops! there are some red squiggly lines in our code, meaning that we have not implemented some functions. Let's tackle some of the simpler ones first: `expand_blanks`, _get_rows` and `_is_cell_empty`. These 2 functions are helper functions to help us interpret the FEN notation:
 
 ```py
 # board.py
+
+def expand_blanks(match):
+    return " " * int(match.group(0))
 
 class Board:
     # ...
