@@ -41,5 +41,5 @@
 * [📔Participant Workbook](https://github.com/HackMelbourne/DecodED4-Chess/wiki/Part-2:-Handling-User-Input---Board-Updates)
 
 ## Part 3 - Chess Rules
-> Documentation by Xin Yu
+> Documentation by Daniel
 * [📔Participant Workbook](https://github.com/HackMelbourne/DecodED4-Chess/wiki/Part-3:-Chess-Rules)
