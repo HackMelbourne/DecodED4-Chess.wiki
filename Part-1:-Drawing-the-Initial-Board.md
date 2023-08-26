@@ -35,6 +35,24 @@
   ```
   pip install tk
   ```
+## Project Structure
+
+Since this is a decently big program, we need to split the code into multiple files so that our files won't get too large. The entrypoint to our project can be called `chess.py`, and we can define all game logic implementation within a `chesslib` folder.
+
+Here's how our project directory could look like:
+
+```py
+chess_project/
+├─ chesslib/
+│  ├─ __init__.py
+│  ├─ piece.py
+│  ├─ board.py
+│  ├─ ...
+├─ img/
+├─ chess.py
+```
+
+Of all these files, the only file you need to create right now is `__init__.py`. You don't need to do anything in there, the file just needs to exist. This is so that we can import code from the files in `chesslib`.
 
 ## Declaring the Pieces
 ![image](https://github.com/HackMelbourne/DecodED4-Chess/assets/66938425/2a0389a2-c746-4f1d-bcf4-0b6a41f9261e)
@@ -205,8 +223,27 @@ def generate_piece(letter):
 
 Remember to import this function into `board.py` to use it.
 
+Finally, since we know that when drawing the chessboard we would need **all** of the locations and their respective pieces in the board class (which is stored in `self.state`), we can create a function that makes it easy to fetch the entire board state (also known as a "getter"):
+
+```py
+# board.py
+
+class Board:
+    def items():
+        return self.state.items()
+```
+
+Recall that if you call `items` on a dictionary, it returns a list of key-value pairs so that we can easily iterate through it.
+
+We can now move on to drawing the game board graphically on a window.
 
 ### Tkinter basics
+
+Here is a brief introduction to Tkinter, the graphical user interface (GUI) library that we will be using. 
+
+Note: This workshop will not go into the details for each individual functions for the graphical user interface (GUI), Tkinter. We will briefly describe what the functions we are using do, but if you want to learn more about it you should check out their [Official documentation](https://docs.python.org/3/library/tkinter.html).
+
+
 * Empty Window
   ```py
   import tkinter as tk
@@ -238,8 +275,6 @@ Remember to import this function into `board.py` to use it.
   tk.mainloop()
   ```
   ![image](https://github.com/HackMelbourne/DecodED4-Chess/assets/66938425/4d5756f5-6327-4447-bd80-247c658e899c)
-
-Note: This workshop will not go into the details for each individual functions for the graphical user interface (GUI), Tkinter. We will briefly describe what the functions we are using do, but if you want to learn more about it you should check out their [Official documentation](https://docs.python.org/3/library/tkinter.html).
 
 ### Populate Tkinter Window with Chess Board
 
