@@ -458,4 +458,21 @@ def __init__():
     self.canvas.bind("<Configure>", self.refresh)
 ```
 
+## Game Entrypoint
 
+You might now wonder: "How do I run my program?" Well, that's a good question because we currently don't exactly have a way to run our program. So let's do that now.
+
+We can create a `chess.py` file in the root of the project:
+
+```py
+# chess.py
+
+from chesslib.gui import display
+from chesslib.board import Board
+
+game = Board()
+
+display(game)
+```
+
+Now, try to run this file and you will (hopefully) see a chessboard displayed!
