@@ -35,7 +35,7 @@
   ```
   pip install tk
   ```
-## Project Structure
+## 1. Project Structure
 
 Since this is a decently big program, we need to split the code into multiple files so that our files won't get too large. The entrypoint to our project can be called `chess.py`, and we can define all game logic implementation within a `chesslib` folder.
 
@@ -54,7 +54,7 @@ chess_project/
 
 Of all these files, the only file you need to create right now is `__init__.py`. You don't need to do anything in there, the file just needs to exist. This is so that we can import code from the files in `chesslib`.
 
-## Declaring the Pieces
+## 2. Declaring the Pieces
 ![image](https://github.com/HackMelbourne/DecodED4-Chess/assets/66938425/2a0389a2-c746-4f1d-bcf4-0b6a41f9261e)
 
 1. Create a `pieces.py` file
@@ -92,7 +92,7 @@ Of all these files, the only file you need to create right now is `__init__.py`.
     * Queen (Q)
     * King (K)
 
-## Board
+## 3. Board
 
 We also need to place the `Piece` objects onto the board, so we will create a `Board` class to store each piece. We will define this class within a new file called `board.py`.
 
@@ -386,3 +386,5 @@ Traditionally, a chessboard has a "checkered" background
 <img width="465" alt="Screenshot 2023-08-27 at 2 13 49 pm" src="https://github.com/HackMelbourne/DecodED4-Chess/assets/77240633/c95297c6-ef25-4004-93b2-c25603b11fce">
 
 We can have this pattern in our chess game as well.
+
+**Note: go through `square_background` and parts of `refresh`**
