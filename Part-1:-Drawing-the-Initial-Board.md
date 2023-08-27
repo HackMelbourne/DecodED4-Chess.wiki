@@ -344,6 +344,12 @@ class BoardGui(tk.Frame):
 
 This function is pretty straightforward: for every piece in the board, we `draw` the piece in its location. Then, we have another helper function to help us in drawing a singular piece in the provided row and column:
 
+**DO THIS PLS DONT FORGET**
+```
+def letter_to_board_coords(coord: str) -> BoardCoordinates:
+    return BoardCoordinates(Y_AXIS_LABEL.index(coord[0]), int(coord[1]) - 1)
+```
+
 ```py
 # gui.py
 class BoardGui():
