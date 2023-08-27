@@ -385,6 +385,33 @@ Traditionally, a chessboard has a "checkered" background
 
 <img width="465" alt="Screenshot 2023-08-27 at 2 13 49 pm" src="https://github.com/HackMelbourne/DecodED4-Chess/assets/77240633/c95297c6-ef25-4004-93b2-c25603b11fce">
 
-We can have this pattern in our chess game as well.
+We can have this pattern in our chess game as well. To do this, we can create a function that does just this:
+
+```py
+# board.py
+
+class BoardGui:
+    # ...
+    def square_background(self, coord: BoardCoordinates, color=None):
+        """Change the color of the square at `coord` to `color`"""
+        if color is None:
+            color = get_color_from_coords(coord)
+        x1 = (coord.col * self.square_size)
+        y1 = ((7 - coord.row) * self.square_size)
+        x2 = x1 + self.square_size
+        y2 = y1 + self.square_size
+
+        # Draw a rectangle with the given colour
+        self.canvas.create_rectangle(x1, y1, x2, y2, outline="black", fill=color, tags="square")
+
+        # see if we need to redraw a piece
+        piece = self.chessboard.get_piece_at(coord)
+        if piece is not None:
+            self.draw_piece(piece, coord.row, coord.col)
+```
+
+To ensure that the 
 
 **Note: go through `square_background` and parts of `refresh`**
+
+
