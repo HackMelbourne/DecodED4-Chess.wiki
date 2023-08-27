@@ -175,7 +175,7 @@ class Board:
             self.player_turn = "black"
 ```
 
-Oops! there are some red squiggly lines in our code, meaning that we have not implemented some functions. Let's tackle some of the simpler ones first: `expand_blanks`, _get_rows` and `_is_cell_empty`. These 2 functions are helper functions to help us interpret the FEN notation:
+Oops! there are some red squiggly lines in our code, meaning that we have not implemented some functions. Let's tackle some of the simpler ones first: `expand_blanks`, `_get_rows` and `_is_cell_empty`. These 3 functions are helper functions to help us interpret the FEN notation:
 
 ```py
 # board.py
@@ -410,7 +410,38 @@ class BoardGui:
             self.draw_piece(piece, coord.row, coord.col)
 ```
 
-To ensure that the 
+We want to call this function every time something changes in the board, because the piece and its background needs to be redrawn together. So, let's define a function that's called every time something changes in the game. This function will also be responsible for defining the individual background colours for each square because as you might notice, our previous function doesn't actually define an exact colour for a square.
+
+```py
+# board.py
+
+class BoardGui:
+    # ...
+    def refresh(self):
+        """Redraw the board"""
+        self.canvas.delete("square")
+        
+        # Alternating colours
+        color = self.color2
+        for row in range(self.rows):
+            if color == self.color2:
+                color = self.color1
+            else:
+                color = self.color2
+
+            for col in range(self.columns):
+                if self.highlighted is not None and BoardCoordinates(row, col) in self.highlighted:
+                    self.square_background(BoardCoordinates(row, col), 'spring green')
+                else:
+                    self.square_background(BoardCoordinates(row, col), color)
+                color = self.color1 if color == self.color2 else self.color2
+        for name in self.pieces:
+            self.place_piece(name, self.pieces[name][0], self.pieces[name][1])
+        self.canvas.tag_raise("piece")
+        self.canvas.tag_lower("square")
+```
+
+
 
 **Note: go through `square_background` and parts of `refresh`**
 
