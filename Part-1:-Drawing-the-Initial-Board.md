@@ -441,8 +441,21 @@ class BoardGui:
         self.canvas.tag_lower("square")
 ```
 
+Note that you will need to define the two colours that you want your chess board to have. You can define it in the `__init__()` function of the `BoardGui` class:
 
+```py
+def __init__():
+    # ...
+    self.color1 = "white"
+    self.color2 = "grey"
+```
 
-**Note: go through `square_background` and parts of `refresh`**
+To configure it so that the `refresh` function is called when it's needed to, you will need to add the following line to the same `__init__()` function as before:
+
+```py
+def __init__():
+    # ...
+    self.canvas.bind("<Configure>", self.refresh)
+```
 
 
