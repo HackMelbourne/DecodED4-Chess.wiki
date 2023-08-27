@@ -229,7 +229,7 @@ Finally, since we know that when drawing the chessboard we would need **all** of
 # board.py
 
 class Board:
-    def items():
+    def items(self):
         return self.state.items()
 ```
 
