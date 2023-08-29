@@ -30,7 +30,7 @@ A Knight can move in an "L" direction, in all 8 directions. Since the available 
 Here's an implementation of a Knight's possible moves:
 ```py
 class Knight(Piece):
-    def possible_moves(self, position: BoardCoordinates) -> list[BoardCoordinates]:
+    def possible_moves(self, position):
         MOVES = ((-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -1), (2, 1))
         piece = self.board.get_piece_at(position)
         legal_moves = []
@@ -56,7 +56,7 @@ Here's how we create the function:
 ```py
 class Piece:
     # ...
-    def generic_moves(self, position: BoardCoordinates, orthogonal: bool, diagonal: bool, distance: int) -> list[BoardCoordinates]:
+    def generic_moves(self, position, orthogonal, diagonal, distance):
         orth = ((-1, 0), (0, -1), (0, 1), (1, 0))
         diag = ((-1, -1), (-1, 1), (1, -1), (1, 1))
         legal_moves = []  # All legal positions the piece can move to
@@ -96,7 +96,7 @@ For example, for the `Queen` piece, which can move orthogonally and diagonally f
 from .constants import BOARD_SIZE
 
 class Queen(Piece):
-    def possible_moves(self, position: BoardCoordinates):
+    def possible_moves(self, position):
         return super().generic_moves(position, True, True, BOARD_SIZE)
 ```
 
@@ -114,7 +114,7 @@ There are also additional rules for Pawn movement, such as [en passant](https://
 ```py
 class Pawn(Piece):
     # ...
-    def possible_moves(self, position: BoardCoordinates):
+    def possible_moves(self, position):
         if self.color == "white":
             home_row = 1
             direction = 1
@@ -154,7 +154,7 @@ You'll realise that there is one function that we haven't implemented yet: `boar
 # board.py
 
 class Board:
-    def occupied(self, color: str) -> list[BoardCoordinates]:
+    def occupied(self, color):
         """
             Return a list of coordinates occupied by `color`
         """
@@ -178,7 +178,7 @@ To start with, we can easily enforce these rules by checking if a player's desti
 ```py
 class Board:
     # ...
-    def move(self, p1: BoardCoordinates, p2: BoardCoordinates):
+    def move(self, p1, p2):
         """Makes a move from position p1 to p2"""
         moved_piece = self.get_piece_at(p1)
         dest_piece = self.get_piece_at(p2)
@@ -222,7 +222,7 @@ As you can see, there are a couple of functions that are not implemented: `_all_
 ```py
 class Board:
     # ...
-    def _all_possible_moves(self, color: str):
+    def _all_possible_moves(self, color):
         """Returns a list of `color`'s possible moves. Does not check for check."""
         if color not in ("black", "white"):
             raise InvalidColor
@@ -239,13 +239,13 @@ class Board:
 ```py
 class Board:
     # ...
-    def is_in_check(self, color: str) -> bool:
+    def is_in_check(self, color):
         self._verify_color(color)
         king_location = self._get_king_position(color)
         opponent = self.get_opponent(color)
         return king_location in self._all_possible_moves(opponent)
 
-    def _get_king_position(self, color: str) -> str:
+    def _get_king_position(self, color):
         for pos in list(self.state.keys()):
             if self.is_king(self.state[pos]) and self.state[pos].color == color:
                 return pos
@@ -254,7 +254,7 @@ class Board:
 ```py
 class Board:
     # ...
-    def is_in_check_after_move(self, p1: BoardCoordinates, p2: BoardCoordinates) -> bool:
+    def is_in_check_after_move(self, p1, p2):
         tmp = deepcopy(self)
         tmp._do_move(p1, p2)
         return tmp.is_in_check(self.get_piece_at(p1).color)
