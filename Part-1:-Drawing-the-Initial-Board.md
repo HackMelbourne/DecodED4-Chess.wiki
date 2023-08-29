@@ -131,7 +131,7 @@ class BoardCoordinates:
     def __str__(self):
         return self.letter_notation().upper()
 
-    def letter_notation(self) -> str | None:
+    def letter_notation(self):
         if not self.is_in_bounds():
             return
         return Y_AXIS_LABEL[int(self.col)] + str(X_AXIS_LABEL[int(self.row)])
@@ -185,10 +185,10 @@ def expand_blanks(match):
 
 class Board:
     # ...
-    def _get_rows(self, fen: str):
+    def _get_rows(self, fen):
         return fen.split("/")
 
-    def _is_cell_empty(self, val: str) -> bool:
+    def _is_cell_empty(self, val):
         return val == " "
 ```
 
@@ -342,20 +342,25 @@ class BoardGui(tk.Frame):
                 self.draw_piece(piece, coordinates.row, coordinates.col)
 ```
 
-This function is pretty straightforward: for every piece in the board, we `draw` the piece in its location. Then, we have another helper function to help us in drawing a singular piece in the provided row and column:
+This function is pretty straightforward: for every piece in the board, we `draw` the piece in its location. 
 
-**DO THIS PLS DONT FORGET**
-```
-def letter_to_board_coords(coord: str) -> BoardCoordinates:
+Since (if you can remember) the coordinates are stored as strings in the board's `state`, we need a way to convert the string coordinates back to a `BoardCoordinates` object. That's what the `letter_to_board_coords` function does:
+
+```py
+# utils.py
+
+def letter_to_board_coords(coord):
     return BoardCoordinates(Y_AXIS_LABEL.index(coord[0]), int(coord[1]) - 1)
 ```
+
+Then, we have another helper function to help us in drawing a singular piece in the provided row and column:
 
 ```py
 # gui.py
 class BoardGui():
     # ...
 
-    def draw_piece(self, piece: Piece, row: int, col: int):
+    def draw_piece(self, piece, row, col):
         """Draw a piece on the board"""
         x = col * self.square_size
         y = (7-row) * self.square_size
@@ -367,7 +372,7 @@ class BoardGui():
 
         self.add_piece(piece_name, self.icons[image_filename], row, col)
 
-    def add_piece(self, name: str, image: ImageTk.PhotoImage, row=0, col=0):
+    def add_piece(self, name, image, row=0, col=0):
         """Place an image on the board"""
         x = (col + .5) * self.square_size
         y = (7 - (row - .5)) * self.square_size
@@ -375,7 +380,7 @@ class BoardGui():
         self.canvas.create_image(x, y, image=image, tags=(name, "piece"), anchor="c")
         self.place_piece(name, row, col)
 
-    def place_piece(self, name: str, row: int, col: int):
+    def place_piece(self, name, row, col):
         """Place a piece at the given row/column"""
         self.pieces[name] = (row, col)
         x = (col * self.square_size) + int(self.square_size / 2)
@@ -398,7 +403,7 @@ We can have this pattern in our chess game as well. To do this, we can create a 
 
 class BoardGui:
     # ...
-    def square_background(self, coord: BoardCoordinates, color=None):
+    def square_background(self, coord, color=None):
         """Change the color of the square at `coord` to `color`"""
         if color is None:
             color = get_color_from_coords(coord)
