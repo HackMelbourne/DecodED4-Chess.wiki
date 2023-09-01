@@ -33,7 +33,7 @@
 * [📔Participant Workbook](https://github.com/HackMelbourne/DecodED4-Chess/wiki/Part-0:-Object-Oriented-Programming)
 
 ## Part 1 - Drawing the Initial Board
-> Documentation by Xin Yu
+> Documentation by Daniel
 * [📔Participant Workbook](https://github.com/HackMelbourne/DecodED4-Chess/wiki/Part-1:-Drawing-the-Initial-Board)
 
 ## Part 2 - Handling User Input / Board Updates
