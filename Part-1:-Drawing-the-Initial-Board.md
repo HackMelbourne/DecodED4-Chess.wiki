@@ -35,6 +35,14 @@
   ```
   pip install tk
   ```
+
+### ✅ Task: Installing `Pillow`
+* [Pillow](https://pillow.readthedocs.io/en/stable/) adds image processing capabilities to your Python interpreter. It provides extensive file format support, an efficient internal representation, and fairly powerful image processing capabilities.
+* To install it, type this into your terminal:
+  ```
+  pip install Pillow
+  ```
+
 ## 1. Project Structure
 
 Since this is a decently big program, we need to split the code into multiple files so that our files won't get too large. The entrypoint to our project can be called `chess.py`, and we can define all game logic implementation within a `chesslib` folder.
