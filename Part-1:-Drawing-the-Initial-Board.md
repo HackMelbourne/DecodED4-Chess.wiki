@@ -4,29 +4,28 @@
 ## 0. Downloading the Assets and Installing the Modules
 ### ✅ Task: Downloading the Assets
 * Before we begin, we need to download some assets that we will be using for the project. The main assets that we will be downloading are the `.png` images of the chess pieces to be shown on the GUI
-  * ![Uploading image.png…]()
 * There are 2 ways that we can download the assets:
   1. Downloading the `.zip` file
   2. Using git
 
 #### Downloading the `.zip` file
 1. Go to [https://github.com/HackMelbourne/DecodED4-Chess](https://github.com/HackMelbourne/DecodED4-Chess)
-2. Click on the blue `<> Code` button
-  * ![image](https://github.com/HackMelbourne/DecodED4-Chess/assets/66938425/2a138497-3b60-4239-b411-f6586404d7fb)
-3. Click on `Download ZIP`
-  * ![image](https://github.com/HackMelbourne/DecodED4-Chess/assets/66938425/9df9c0a0-4a6d-4b2c-8fd7-d2edf06213ec)
-4. Extract the `.zip` file using 
+2. Click on `Download ZIP`
+  * ![Screenshot 2023-09-02 at 9 51 00 am](https://github.com/HackMelbourne/DecodED4-Chess/assets/77240633/c2e7ee8e-2965-4fb7-a463-99dfdd523dd5)
+
+3. Extract the `.zip` file 
 
 #### Using git
 > 📝 NOTE: You don't have to do this if you've already downloaded the `.zip` file; this is just an alternative way to download the assets that is slightly more advanced.
 > 📝 NOTE: Make sure you have [git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 1. Go to [https://github.com/HackMelbourne/DecodED4-Chess](https://github.com/HackMelbourne/DecodED4-Chess)
-2. Copy the HTTPS URL
-3. Clone the repository
+2. Click on "Use this template" and "Create a new repository"
+3. Create the repository on your own account
+4. Clone the repository
   * If you're using VS Code, you can do this by opening a new window, clicking on `Clone Git Repository...`, entering the HTTPS link and choosing the location of your project
-  * Otherwise, `cd` into the location of your project and clone it entering the following into the terminal (replace `<HTTPS_URL_FROM STEP 2>` with the actual url):
+  * Otherwise, `cd` into the location of your project and clone it entering the following into the terminal (replace `<HTTPS_URL>` with the actual url of _your_ repository):
     ```
-    git clone <HTTPS_URL_FROM STEP 2>
+    git clone <HTTPS_URL>
     ```
 
 ### ✅ Task: Installing `Tkinter`
@@ -47,7 +46,7 @@
 
 Since this is a decently big program, we need to split the code into multiple files so that our files won't get too large. The entrypoint to our project can be called `chess.py`, and we can define all game logic implementation within a `chesslib` folder.
 
-Here's how our project directory could look like:
+Here's how our project directory would look like:
 
 ```py
 chess_project/
@@ -495,3 +494,7 @@ display(game)
 ```
 
 Now, try to run this file and you will (hopefully) see a chessboard displayed!
+
+```bash
+python3 chess.py
+```
