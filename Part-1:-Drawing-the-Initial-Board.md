@@ -116,9 +116,9 @@ We need some way to store where a specific `Piece` is on the board, i.e. its loc
 # utils.py
 
 class BoardCoordinates:
-  def __init__(self, x, y):
-    self.x = int(x)
-    self.y = int(y)
+    def __init__(self, row: int, col: int):
+        self.row = int(row)
+        self.col = int(col)
 ```
 
 Now that we have a mechanism to represent the location on a board, we still need to define a data structure to store where each piece is. We can use a dictionary to achieve this, with the key as a location and the value as the piece on that location. Since no two piece can be on the same location on a chess board, a dictionary would be perfect for this situation. However, a dictionary cannot use a `class` as they key, so we will need a way to convert the key to a string. Fortunately, since we have conveniently used a class to represent the coordinates, we can just add a function to the class that returns a string representation of coordinates. 
@@ -306,6 +306,7 @@ class BoardGui(tk.Frame):
         self.icons  = {}    # To store the images for each piece
         self.rows = 8
         self.columns = 8
+        self.chessboard = chessboard
         self.square_size = square_size  # size of each square in the chess board
 
         canvas_width = self.columns * square_size
@@ -474,6 +475,24 @@ To configure it so that the `refresh` function is called when it's needed to, yo
 def __init__():
     # ...
     self.canvas.bind("<Configure>", self.refresh)
+```
+
+### Additional Functions
+
+Here are some additional functions that need to be implemented:
+
+```
+def get_color_from_coords(coords: BoardCoordinates):
+    return [COLOR_1, COLOR_2][(coords.row - coords.col) % 2]
+
+class BoardCoordinates:
+    # ....
+    def is_in_bounds(self):
+        if self.col < 0 or self.col >= BOARD_SIZE or \
+                self.row < 0 or self.row >= BOARD_SIZE:
+            return False
+        else:
+            return True
 ```
 
 ## Game Entrypoint
