@@ -141,7 +141,7 @@ class BoardCoordinates:
     def letter_notation(self):
         if not self.is_in_bounds():
             return
-        return Y_AXIS_LABEL[int(self.col)] + str(X_AXIS_LABEL[int(self.row)])
+        return Y_AXIS_LABEL[int(self.row)] + str(X_AXIS_LABEL[int(self.col)])
 ```
 
 Let's now create the board class. To generate the initial board, we need a way to store what the initial board is like so that our program can easily understand and place the pieces at the appropriate place. Fortunately, the chess community has come up with a very convenient notation, called the [FEN Notation](https://www.chess.com/terms/fen-chess). Basically, it uses characters to represent the entire chess board, and different characters represent different pieces, telling us where each piece is supposed to be placed at (as well as some additional data).
