@@ -171,7 +171,7 @@ class Board:
             for y, letter in enumerate(row):
                 if self._is_cell_empty(letter):
                     continue
-                coords = BoardCoordinates(7 - x, y)
+                ) = BoardCoordinates(7 - x, y)
                 letter_coords = coords.letter_notation()
                 self.state[letter_coords] = generate_piece(letter)
                 self.state[letter_coords].place(self)
@@ -344,7 +344,7 @@ class BoardGui(tk.Frame):
     def draw_pieces(self):
         self.canvas.delete("piece")   # clear all existing pieces on the canvas to prevent duplicates
 
-        for coord, piece in self.chessboard.items():
+        for coords, piece in self.chessboard.items():
             if piece is not None:
                 coordinates = letter_to_board_coords(coords)
                 self.draw_piece(piece, coordinates.row, coordinates.col)
